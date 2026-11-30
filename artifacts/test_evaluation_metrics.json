@@ -1,0 +1,55 @@
+{
+  "baseline_logistic_regression": {
+    "model_name": "Standard Logistic Regression Baseline",
+    "threshold": 0.5,
+    "pr_auc": 0.6512,
+    "roc_auc": 0.9612,
+    "f1_positive": 0.6383,
+    "f1_macro": 0.8189,
+    "precision": 0.7143,
+    "recall": 0.5769,
+    "financial_loss_dollars": 11240.0,
+    "confusion_matrix": {
+      "tp": 30,
+      "fp": 12,
+      "tn": 42658,
+      "fn": 22
+    }
+  },
+  "champion_default_threshold": {
+    "model_name": "Champion (Default Threshold)",
+    "threshold": 0.5,
+    "pr_auc": 0.7739,
+    "roc_auc": 0.9707,
+    "f1_positive": 0.7723,
+    "f1_macro": 0.886,
+    "precision": 0.7959,
+    "recall": 0.75,
+    "financial_loss_dollars": 6700.0,
+    "confusion_matrix": {
+      "tp": 39,
+      "fp": 10,
+      "tn": 42660,
+      "fn": 13
+    }
+  },
+  "champion_cost_optimized_threshold": {
+    "model_name": "Champion (Tuned Threshold)",
+    "threshold": 0.3763,
+    "pr_auc": 0.7739,
+    "roc_auc": 0.9707,
+    "f1_positive": 0.661,
+    "f1_macro": 0.8303,
+    "precision": 0.5909,
+    "recall": 0.75,
+    "financial_loss_dollars": 7040.0,
+    "confusion_matrix": {
+      "tp": 39,
+      "fp": 27,
+      "tn": 42643,
+      "fn": 13
+    },
+    "recall_at_80_precision": 0.75,
+    "recall_at_90_precision": 0.7308
+  }
+}

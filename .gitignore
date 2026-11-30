@@ -1,0 +1,30 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large Raw Datasets (Re-creatable via fetch_data.py)
+data/*.csv
+data/*.bin
+data/*.zip
+
+# Training partition CSVs (>100MB exceeds GitHub push ceiling)
+artifacts/train.csv
+artifacts/val.csv
+artifacts/test.csv
+
+# Keep sample scored outputs, serialized models, metrics, and plots
+!artifacts/scaler.joblib
+!artifacts/best_model.joblib
+!artifacts/baseline_model.joblib
+!artifacts/*.json
+!artifacts/*.png
+!artifacts/batch_scored_test.csv
+
+# Testing & Environment
+.pytest_cache/
+.env
+venv/
+.venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,46 @@
+{
+  "online_single_predict": {
+    "num_requests": 500,
+    "p50_ms": 12.071,
+    "p90_ms": 15.215,
+    "p95_ms": 16.759,
+    "p99_ms": 20.433,
+    "mean_ms": 12.414,
+    "std_ms": 2.348,
+    "min_ms": 8.824,
+    "max_ms": 27.052,
+    "throughput_rps": 80.6
+  },
+  "online_batch_predict": {
+    "batch_10": {
+      "batch_size": 10,
+      "mean_latency_ms": 11.91,
+      "records_per_second": 839.8
+    },
+    "batch_50": {
+      "batch_size": 50,
+      "mean_latency_ms": 12.46,
+      "records_per_second": 4011.2
+    },
+    "batch_100": {
+      "batch_size": 100,
+      "mean_latency_ms": 12.54,
+      "records_per_second": 7972.4
+    },
+    "batch_500": {
+      "batch_size": 500,
+      "mean_latency_ms": 19.17,
+      "records_per_second": 26086.8
+    },
+    "batch_1000": {
+      "batch_size": 1000,
+      "mean_latency_ms": 22.83,
+      "records_per_second": 43798.9
+    }
+  },
+  "offline_batch_cli": {
+    "total_records": 42722,
+    "throughput_records_per_sec": 80729.3,
+    "execution_time_seconds": 0.529
+  }
+}

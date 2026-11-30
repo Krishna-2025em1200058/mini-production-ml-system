@@ -1,0 +1,28 @@
+# Pinned Production & Training Dependencies
+# Python 3.15+ compatible pinned manifest
+
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+lightgbm==4.7.0
+xgboost==3.4.1
+
+# Serving & Validation
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+
+# Profiling, Monitoring & Visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Testing & Quality Assurance
+pytest==9.2.0
+
+# Document & Report Generation
+reportlab==5.1.2
+pymupdf==1.28.2
+requests==2.34.2
+beautifulsoup4==4.15.0
