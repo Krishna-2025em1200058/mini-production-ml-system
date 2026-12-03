@@ -120,8 +120,13 @@ def train_and_evaluate_all():
         "LightGBM (Cost-Sensitive)": lgb.LGBMClassifier(
             n_estimators=150,
             learning_rate=0.05,
-            scale_pos_weight=min(scale_pos, 100.0),
+            scale_pos_weight=2.0,
+            max_depth=6,
             num_leaves=31,
+            min_child_samples=50,
+            reg_lambda=5.0,
+            subsample=0.8,
+            colsample_bytree=0.8,
             random_state=42,
             n_jobs=-1,
             verbose=-1

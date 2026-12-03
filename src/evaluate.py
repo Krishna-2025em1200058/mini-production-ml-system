@@ -96,18 +96,21 @@ def evaluate_on_test():
     champ_opt_metrics = get_metrics_dict(y_test, probs_champion, preds_champ_opt, "Champion (Tuned Threshold)", opt_threshold)
     base_metrics = get_metrics_dict(y_test, probs_baseline, preds_base_default, "Standard Logistic Regression Baseline", 0.5)
     
-    # Recall@Precision targets
+    def recall_at_precision(y_true, y_probs, target_prec):
+        p_c, r_c, _ = precision_recall_curve(y_true, y_probs)
+        return max([float(r) for p, r in zip(p_c, r_c) if p >= target_prec], default=0.0)
+
+    # Recall@Precision targets for both baseline and champion
     p_curve, r_curve, th_curve = precision_recall_curve(y_test, probs_champion)
-    recall_at_80p = 0.0
-    recall_at_90p = 0.0
-    for p, r in zip(p_curve, r_curve):
-        if p >= 0.80 and r > recall_at_80p:
-            recall_at_80p = r
-        if p >= 0.90 and r > recall_at_90p:
-            recall_at_90p = r
-            
-    champ_opt_metrics["recall_at_80_precision"] = round(float(recall_at_80p), 4)
-    champ_opt_metrics["recall_at_90_precision"] = round(float(recall_at_90p), 4)
+    recall_at_80p = recall_at_precision(y_test, probs_champion, 0.80)
+    recall_at_90p = recall_at_precision(y_test, probs_champion, 0.90)
+
+    base_metrics["recall_at_80_precision"] = round(recall_at_precision(y_test, probs_baseline, 0.80), 4)
+    base_metrics["recall_at_90_precision"] = round(recall_at_precision(y_test, probs_baseline, 0.90), 4)
+    champ_default_metrics["recall_at_80_precision"] = round(recall_at_80p, 4)
+    champ_default_metrics["recall_at_90_precision"] = round(recall_at_90p, 4)
+    champ_opt_metrics["recall_at_80_precision"] = round(recall_at_80p, 4)
+    champ_opt_metrics["recall_at_90_precision"] = round(recall_at_90p, 4)
     
     test_results = {
         "baseline_logistic_regression": base_metrics,
@@ -210,7 +213,7 @@ def evaluate_on_test():
         if len(raw_imp) == len(feature_names):
             imp_df = pd.DataFrame({"Feature": feature_names, "Importance": raw_imp}).sort_values("Importance", ascending=False).head(15)
             fig, ax = plt.subplots(figsize=(8, 5), dpi=300)
-            sns.barplot(data=imp_df, x="Importance", y="Feature", palette="viridis", ax=ax)
+            sns.barplot(data=imp_df, x="Importance", y="Feature", hue="Feature", legend=False, palette="viridis", ax=ax)
             ax.set_title("Top-15 Most Predictive Features (Production Model)", fontsize=13, fontweight="bold")
             ax.set_xlabel("Feature Importance Score", fontsize=11)
             plt.tight_layout()

@@ -93,13 +93,15 @@ def analyze_drift_across_partitions():
     val_df = pd.read_csv(val_path)
     test_df = pd.read_csv(test_path)
     
-    # Generate synthetic drifted production batch (e.g. Black Friday shock + adversarial fraud evasion)
+    # Generate reproducible synthetic drifted production batch (e.g. Black Friday shock + adversarial fraud evasion)
+    rng = np.random.default_rng(42)
     drifted_df = test_df.copy()
-    drifted_df["Amount"] = drifted_df["Amount"] * np.random.uniform(2.5, 4.0, size=len(drifted_df))
-    drifted_df["V14"] = drifted_df["V14"] + np.random.normal(-2.0, 1.2, size=len(drifted_df))
-    drifted_df["V12"] = drifted_df["V12"] + np.random.normal(-1.8, 1.0, size=len(drifted_df))
+    drifted_df["Amount"] = drifted_df["Amount"] * rng.uniform(2.5, 4.0, size=len(drifted_df))
+    drifted_df["V14"] = drifted_df["V14"] + rng.normal(-2.0, 1.2, size=len(drifted_df))
+    drifted_df["V12"] = drifted_df["V12"] + rng.normal(-1.8, 1.0, size=len(drifted_df))
     
-    features_to_monitor = ["Amount", "Time", "V14", "V12", "V10", "V17", "V4", "V11"]
+    # Monitor stationary predictive features (excluding monotonic elapsed Time)
+    features_to_monitor = ["Amount", "V14", "V12", "V10", "V17", "V4"]
     
     scenarios = {
         "Validation Partition (Near-Term)": val_df,

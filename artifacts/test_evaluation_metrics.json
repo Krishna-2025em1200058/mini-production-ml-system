@@ -14,7 +14,9 @@
       "fp": 12,
       "tn": 42658,
       "fn": 22
-    }
+    },
+    "recall_at_80_precision": 0.5,
+    "recall_at_90_precision": 0.4231
   },
   "champion_default_threshold": {
     "model_name": "Champion (Default Threshold)",
@@ -31,7 +33,9 @@
       "fp": 10,
       "tn": 42660,
       "fn": 13
-    }
+    },
+    "recall_at_80_precision": 0.75,
+    "recall_at_90_precision": 0.7308
   },
   "champion_cost_optimized_threshold": {
     "model_name": "Champion (Tuned Threshold)",

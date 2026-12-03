@@ -1,9 +1,8 @@
 # Mini Production Machine Learning System: Financial Transaction Fraud Detection
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.165.0-009688.svg?style=flat&logo=FastAPI&logoColor=white)](https://fastapi.tiangolo.com)
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E.svg?style=flat&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ---
 
@@ -13,7 +12,7 @@
 * **Course:** ML Model Engineering (MLME) — Graded Assignment 1
 * **Student Name:** Krishna Murthy Koppula
 * **Student ID:** 2025em1200058
-* **GitHub Repository:** [https://github.com/krishnamurthy-koppula/mini-production-ml-system](https://github.com/krishnamurthy-koppula/mini-production-ml-system)
+* **GitHub Repository:** [https://github.com/Krishna-2025em1200058/mini-production-ml-system](https://github.com/Krishna-2025em1200058/mini-production-ml-system)
 
 ---
 
@@ -21,12 +20,12 @@
 
 This repository delivers an end-to-end, production-grade Machine Learning system engineered for **Real-Time Financial Transaction Fraud Detection** under extreme class skew (<0.2% positive fraud rate). Unlike notebook-bound pipelines, this system addresses the entire production ML lifecycle:
 
-* **Leak-Free Data Engineering:** Strict temporal partitioning (70% Train, 15% Validation, 15% Test) ensuring zero look-ahead bias, cyclical diurnal time transformations ($\sin/\cos$ encoding), and robust scaling fitted strictly on past historical records.
-* **Cost-Sensitive Learning & Threshold Optimization:** Champion **Balanced Random Forest** evaluated against Dummy and Linear baselines, with optimal decision threshold tuning ($\tau^* = 0.38$) governed by financial loss minimization ($C_{FN}=\$500$, $C_{FP}=\$20$).
+* **Leak-Free Data Engineering:** Strict temporal partitioning (70% Train, 15% Validation, 15% Test) ensuring zero look-ahead bias, cyclical diurnal time transformations ($\sin/\cos$ encoding), and `RobustScaler` fitted strictly on past historical training records.
+* **Cost-Sensitive Learning & Threshold Optimization:** Champion **Balanced Random Forest** evaluated against Dummy and Linear baselines, with optimal decision threshold tuning ($\tau^* = 0.3763$) governed by asymmetric financial loss minimization ($C_{FN}=\$500$, $C_{FP}=\$20$).
 * **Dual Serving Paradigm:**
-  1. **Online REST Microservice:** FastAPI application with Pydantic validation schemas, health probes (`/health`), and automated rule-based heuristic fallbacks under service degradation.
-  2. **Batch Scoring CLI:** Vectorized chunked batch scorer (`predict_batch.py`) delivering **80,700+ records/sec** throughput.
-* **Empirical Profiling & SLA Compliance:** Sub-20ms latency SLA (**p50 = 12.07 ms, p95 = 16.76 ms, p99 = 20.43 ms**).
+  1. **Online REST Microservice:** FastAPI application with Pydantic v2 validation schemas, health probes (`/health`), and automated rule-based heuristic fallbacks under service degradation.
+  2. **Batch Scoring CLI:** Vectorized chunked batch scorer (`predict_batch.py`) delivering **94,894 records/sec** throughput.
+* **Empirical Profiling & SLA Compliance:** Sub-20ms latency SLA (**p50 = 10.54 ms, p95 = 13.64 ms, p99 = 18.95 ms**).
 * **Operational Monitoring:** Population Stability Index (PSI) and 2-sample Kolmogorov-Smirnov (KS) drift tracking with concrete alerting policies and retraining triggers.
 
 ```
@@ -45,7 +44,7 @@ This repository delivers an end-to-end, production-grade Machine Learning system
             │                         │                         │
   Fit Preprocessor &          Evaluate Baselines        Unseen Out-of-Time
   Train Cost-Sensitive        & Tune Threshold          Generalization Proof
-  Estimators (LGBM/RF)        (tau* = 0.38)             PR-AUC: 0.774
+  Estimators (RF/LGBM/XGB)    (tau* = 0.3763)           PR-AUC: 0.7739
             │                         │                         │
             └─────────────────────────┼─────────────────────────┘
                                       ▼
@@ -56,7 +55,7 @@ This repository delivers an end-to-end, production-grade Machine Learning system
              ▼                                                 ▼
    Online REST Microservice                          Batch Scoring CLI
    FastAPI + Pydantic                                predict_batch.py
-   Latency: p95 = 16.76 ms                           Throughput: 80,700 rec/s
+   Latency: p95 = 13.64 ms                           Throughput: 94,894 rec/s
    Rule-Based Degradation Fallback                   Record IDs & Audit CSV
 ```
 
@@ -68,17 +67,19 @@ This repository delivers an end-to-end, production-grade Machine Learning system
 mini-production-ml-system/
 ├── README.md                 # Complete documentation, architecture & run instructions
 ├── requirements.txt          # Pinned production and training dependencies
-├── Dockerfile                # Production container deployment manifest
-├── .gitignore                # Git ignore rules for datasets and cache
+├── pytest.ini                # Pytest configuration for clean test execution
+├── Dockerfile                # Production container deployment manifest (Python 3.12-slim)
+├── .gitignore                # Git ignore rules for large CSV datasets and cache
 ├── predict_batch.py          # Vectorized batch scoring CLI interface
+├── report.pdf                # Consolidated 8-page assignment technical report
 ├── data/
-│   └── creditcard_31_columns.csv  # Benchmark transaction dataset
+│   └── fetch_data.py         # Automated dataset fetch script
 ├── artifacts/
 │   ├── scaler.joblib         # Fitted RobustScaler artifact (fitted strictly on train)
 │   ├── best_model.joblib     # Production Champion Balanced Random Forest model
 │   ├── baseline_model.joblib # Standard Logistic Regression baseline
 │   ├── model_metadata.json   # Optimal thresholds, hyperparams, and validation costs
-│   ├── test_evaluation_metrics.json # Full test partition metrics & PR targets
+│   ├── test_evaluation_metrics.json # Full test partition metrics & Recall@Precision targets
 │   ├── benchmark_results.json# Empirical latency percentiles (p50, p95, p99) & RPS
 │   ├── drift_analysis_report.json # Population Stability Index & KS drift scores
 │   ├── pr_curve.png          # Precision-Recall curves on future test set
@@ -106,12 +107,12 @@ mini-production-ml-system/
 ## 3. Quickstart & Installation Guide
 
 ### Prerequisites
-* Python 3.10, 3.11, or 3.12+ (tested on Python 3.15)
+* Python 3.12+ (tested on Python 3.15.2)
 * Git
 
 ### Step 1: Clone the Repository & Create Environment
 ```bash
-git clone https://github.com/krishnamurthy-koppula/mini-production-ml-system.git
+git clone https://github.com/Krishna-2025em1200058/mini-production-ml-system.git
 cd mini-production-ml-system
 
 # Create and activate virtual environment
@@ -122,9 +123,10 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-### Step 2: Install Pinned Dependencies
+### Step 2: Install Pinned Dependencies & Fetch Dataset
 ```bash
 pip install -r requirements.txt
+python data/fetch_data.py
 ```
 
 ---
@@ -175,7 +177,7 @@ python -m pytest tests/test_system.py -v
 
 Start the Uvicorn web server:
 ```bash
-uvicorn serving.app:app --host 127.0.0.1 --port 8000 --reload
+uvicorn serving.app:app --host 127.0.0.1 --port 8000
 ```
 Interactive API docs are available at `http://127.0.0.1:8000/docs`.
 
@@ -222,7 +224,7 @@ curl -X POST http://127.0.0.1:8000/predict \
   "decision_threshold": 0.3763,
   "risk_tier": "LOW",
   "action": "APPROVE",
-  "inference_latency_ms": 11.45,
+  "inference_latency_ms": 10.54,
   "model_version": "1.0.0-Balanced Random Forest"
 }
 ```
@@ -248,7 +250,7 @@ curl -X POST http://127.0.0.1:8000/predict \
 
 ### B. High-Throughput Batch Scoring CLI
 
-To process large multi-gigabyte transaction dumps offline:
+To process large transaction dumps offline:
 ```bash
 python predict_batch.py \
   --input artifacts/test.csv \
@@ -267,8 +269,8 @@ python predict_batch.py \
 [INFO] Scored chunk 5/5 (42,722/42,722 records)
 [INFO] Total Records Processed : 42,722
 [INFO] Frauds Identified       : 66 (0.154%)
-[INFO] Total Execution Time    : 0.53 seconds
-[INFO] Scoring Throughput      : 80,729.3 records/second
+[INFO] Total Execution Time    : 0.45 seconds
+[INFO] Scoring Throughput      : 94,893.7 records/second
 [INFO] Output File Destination : artifacts/batch_scored_output.csv
 ```
 
@@ -295,12 +297,13 @@ curl -f http://localhost:8000/health
 | Metric Dimension | Value | Operational Context |
 | :--- | :--- | :--- |
 | **Test Set PR-AUC** | **0.7739** | Evaluated strictly on future out-of-time horizon |
+| **Test Set ROC-AUC** | **0.9707** | Strong ranking discrimination on future transactions |
 | **Recall @ 80% Precision** | **75.0%** | 75% of fraudulent transactions intercepted at $\ge 80\%$ precision |
 | **Recall @ 90% Precision** | **73.1%** | 73.1% intercepted with minimal false alerts |
-| **Optimal Operating Threshold** | **$\tau^* = 0.38$** | Minimizes financial risk ($C_{FN}=\$500, C_{FP}=\$20$) |
-| **API Latency (p50)** | **12.07 ms** | Real-time payment gateway SLA target: < 20 ms |
-| **API Latency (p95)** | **16.76 ms** | SLA compliance for 95% of incoming transactions |
-| **API Latency (p99)** | **20.43 ms** | Tail latency under operational load |
-| **Batch CLI Throughput** | **80,729 rec/sec** | End-of-day multi-million transaction reconciliation |
+| **Optimal Operating Threshold** | **$\tau^* = 0.3763$** | Minimizes validation financial risk ($C_{FN}=\$500, C_{FP}=\$20$) |
+| **API Latency (p50)** | **10.54 ms** | Real-time payment gateway SLA target: < 20 ms |
+| **API Latency (p95)** | **13.64 ms** | SLA compliance for 95% of incoming transactions |
+| **API Latency (p99)** | **18.95 ms** | Tail latency under operational load (< 20 ms) |
+| **Batch CLI Throughput** | **94,894 rec/sec** | End-of-day multi-million transaction reconciliation |
 | **Data Drift Threshold** | **PSI $\ge$ 0.25** | Automated trigger policy for scheduled model retraining |
 | **Unit Test Coverage** | **15 / 15 Passed** | 100% test integrity across schemas, fallbacks & edges |
