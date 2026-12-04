@@ -7,8 +7,7 @@
 ---
 
 ### Academic Metadata
-* **Institution:** BITS Pilani — Work Integrated Learning Programmes (WILP)
-* **Programme:** MSc / Post-Graduate / Executive ML Model Engineering
+
 * **Course:** ML Model Engineering (MLME) — Graded Assignment 1
 * **Student Name:** Krishna Murthy Koppula
 * **Student ID:** 2025em1200058
